@@ -1,0 +1,151 @@
+@import '@fontsource/playfair-display/400.css';
+@import '@fontsource/playfair-display/700.css';
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Navy: #10375C -> 209 70% 21% */
+    --background: 209 70% 21%;
+    /* Off-white: #F4F6FF -> 229 100% 98% */
+    --foreground: 229 100% 98%;
+
+    --card: 209 70% 18%; /* Slightly darker navy */
+    --card-foreground: 229 100% 98%;
+
+    --popover: 209 70% 18%;
+    --popover-foreground: 229 100% 98%;
+
+    /* Yellow -> Orange: #FFA500 -> 39 100% 50% */
+    --primary: 39 100% 50%;
+    --primary-foreground: 209 70% 21%;
+
+    --secondary: 209 60% 30%;
+    --secondary-foreground: 229 100% 98%;
+
+    --muted: 209 50% 30%;
+    --muted-foreground: 229 60% 80%;
+
+    --accent: 32 85% 51%; /* Keep existing accent or match orange? User said ALL places using yellow. Let's stick to the requested change. */
+    --accent-foreground: 229 100% 98%;
+
+    --destructive: 0 62% 35%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 209 60% 30%;
+    --input: 209 60% 30%;
+    --ring: 39 100% 50%;
+
+    --radius: 0.75rem;
+
+    --gold: 39 100% 50%;      /* #FFA500 */
+    --gold-light: 39 100% 65%; /* Lightened orange */
+    
+    --navy-deep: 209 70% 21%; /* #10375C */
+    
+    --emergency: 0 62% 35%;
+    --emergency-glow: 0 72% 45%;
+
+    --sidebar-background: 209 70% 21%;
+    --sidebar-foreground: 229 100% 98%;
+    --sidebar-primary: 39 100% 50%;
+    --sidebar-primary-foreground: 209 70% 21%;
+    --sidebar-accent: 209 60% 30%;
+    --sidebar-accent-foreground: 229 100% 98%;
+    --sidebar-border: 209 60% 30%;
+    --sidebar-ring: 39 100% 50%;
+
+    --font-serif: 'Playfair Display', Georgia, serif;
+    --font-sans: 'Inter', system-ui, sans-serif;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+  }
+}
+
+@layer utilities {
+  .gold-gradient {
+    background: linear-gradient(135deg, hsl(var(--gold)) 0%, hsl(var(--gold-light)) 50%, hsl(var(--gold)) 100%);
+  }
+
+  .gold-text {
+    background: linear-gradient(135deg, hsl(var(--gold)) 0%, hsl(var(--gold-light)) 50%, hsl(var(--gold)) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .glass-card {
+    background: hsl(var(--card) / 0.6);
+    backdrop-filter: blur(12px);
+    border: 1px solid hsl(var(--gold) / 0.15);
+  }
+
+  .glass-card-gold {
+    background: hsl(var(--card) / 0.6);
+    backdrop-filter: blur(12px);
+    border: 1px solid hsl(var(--gold) / 0.3);
+  }
+
+  .emergency-glow {
+    box-shadow: 0 0 20px hsl(var(--emergency) / 0.4), 0 0 60px hsl(var(--emergency) / 0.15);
+  }
+}
+
+@keyframes pulse-emergency {
+  0%, 100% {
+    box-shadow: 0 0 20px hsl(var(--emergency) / 0.3), 0 0 60px hsl(var(--emergency) / 0.1);
+  }
+  50% {
+    box-shadow: 0 0 30px hsl(var(--emergency) / 0.5), 0 0 80px hsl(var(--emergency) / 0.2);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+/* Scroll Reveal */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+}
+
+.scroll-reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.scroll-reveal-delay-1 { transition-delay: 0.1s; }
+.scroll-reveal-delay-2 { transition-delay: 0.2s; }
+.scroll-reveal-delay-3 { transition-delay: 0.3s; }
